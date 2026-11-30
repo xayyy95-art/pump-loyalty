@@ -1,0 +1,68 @@
+/* VOICE: practical forecourt tool, quick at the pump
+   IDEA: the pump's meter board and a membership card
+   PICTURE: the member card itself, big balance digits
+   COLOUR and TYPE: forecourt navy, petrol red, diesel amber; Noto Sans Lao, Prompt for digits
+   LAYOUT: one column, big targets, works one-handed on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0d1318);--card:light-dark(#fff,#151e25);--ink:light-dark(#141a20,#e8eef2);--mut:light-dark(#5a6670,#9aa8b3);--line:light-dark(#e2e7ea,#25313b);--band:#0f2536;--band2:#163247;--bi:#eef4f8;--bm:#9fb6c7;--red:#e2412c;--amb:#f0a20f;--acc:light-dark(#1765c4,#5aa2ff);--bad:light-dark(#b8261a,#ff8576);--good:light-dark(#0b7a55,#5fd3a8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans Lao',system-ui,sans-serif}
+.num,.big{font-family:Prompt,'Noto Sans Lao',sans-serif;font-variant-numeric:tabular-nums}
+.boot{padding:40px;text-align:center;color:var(--mut)}
+header.top{background:var(--band);color:var(--bi);padding:12px 16px 0;position:sticky;top:0;z-index:5}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:960px;margin:0 auto}
+.brand h1{margin:0;font-size:20px;font-weight:700}
+.who{font-size:13px;color:var(--bm)}
+.who button{background:none;border:1px solid var(--band2);color:var(--bm);border-radius:8px;padding:4px 10px;margin-inline-start:8px;font:inherit;font-size:13px;cursor:pointer}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;max-width:960px;margin:10px auto 0}
+nav.tabs button{flex:none;font:inherit;font-weight:600;color:var(--bm);background:none;border:0;padding:10px 14px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+nav.tabs button.on{background:var(--bg);color:var(--ink)}
+main{max-width:960px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:16px;margin:18px 0 8px}
+label.f{display:grid;gap:4px;margin-bottom:12px}
+label.f span{font-size:14px;color:var(--mut);font-weight:500}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 180px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn,.primary{font:inherit;font-weight:600;border-radius:12px;min-height:48px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.primary{background:var(--band);color:#fff;border-color:var(--band)}
+.primary.red{background:var(--red);border-color:var(--red)}
+.primary.amb{background:var(--amb);border-color:var(--amb);color:#1a1200}
+.btn:disabled,.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{min-height:36px;padding:4px 10px;font-size:14px}
+.scanbtn{width:100%;min-height:64px;font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px}
+.scanbtn svg{width:28px;height:28px}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:12px;border-inline-start:4px solid var(--acc);background:var(--card)}
+.msg.bad{border-color:var(--bad)}.msg.good{border-color:var(--good)}
+.mcard{background:linear-gradient(135deg,var(--band),var(--band2));color:var(--bi);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.mcard::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(240,162,15,.35),transparent 70%)}
+.mcard .nm{font-size:20px;font-weight:700}
+.mcard .meta{color:var(--bm);font-size:14px}
+.mcard .bal{font-size:clamp(40px,12vw,64px);line-height:1;font-weight:600;margin-top:10px}
+.mcard .bal small{font-size:18px;color:var(--bm);font-weight:500}
+.rewards{display:grid;gap:8px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rw b{font-family:Prompt,sans-serif}
+.note{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:500;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td.r,th.r{text-align:end;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;background:var(--bg);white-space:nowrap}
+.tag.earn{color:var(--good)}.tag.redeem{color:var(--red)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.chk input{width:24px;min-height:24px;height:24px;flex:none;margin-top:2px}
+#scanner{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#scanner[hidden]{display:none}
+.scanbox{background:var(--card);border-radius:16px;padding:16px;width:min(420px,100%);text-align:center}
+#reader{width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pcard{border:1px dashed var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff;color:#111;break-inside:avoid}
+.pcard svg{width:110px;height:110px;flex:none}
+.pcard .t{font-weight:700;font-size:15px}.pcard .c{font-family:Prompt,monospace;font-size:16px;letter-spacing:.05em}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media print{header.top,.noprint,nav{display:none!important}body{background:#fff}main{padding:0;max-width:none}.panel{border:0;padding:0}.cards{grid-template-columns:repeat(2,1fr)}.pcard{border:1px solid #999}}
