@@ -7,15 +7,15 @@
 | --- | --- |
 | `index.html`, `app.js`, `style.css` | หน้าเว็บ |
 | `config.js` | ใส่ที่อยู่และคีย์ของ Supabase (ขั้นที่ 1.6) |
-| `supabase/schema.sql` | สร้างฐานข้อมูล กติกาแต้ม และสิทธิ์ทั้งหมด |
-| `supabase/bootstrap.sql` | ตั้งสาขาแรก เจ้าของ และรางวัลตัวอย่าง (รันครั้งเดียว) |
+| `schema.sql` | สร้างฐานข้อมูล กติกาแต้ม และสิทธิ์ทั้งหมด |
+| `bootstrap.sql` | ตั้งสาขาแรก เจ้าของ และรางวัลตัวอย่าง (รันครั้งเดียว) |
 
 ## ขั้นที่ 1: Supabase (ฐานข้อมูล ฟรี)
 1. สมัครที่ supabase.com แล้วกด **New project** ตั้งรหัสผ่านฐานข้อมูลเก็บไว้เอง **ไม่ต้องบอกใคร รวมถึง Claude** และเลือก Region **Southeast Asia (Singapore)** เพราะใกล้ลาวที่สุด
-2. เมนู **SQL Editor**: วางเนื้อหา `supabase/schema.sql` ทั้งหมด แล้วกด **Run**
+2. เมนู **SQL Editor**: วางเนื้อหา `schema.sql` ทั้งหมด แล้วกด **Run**
 3. เมนู **Authentication → Users → Add user**: สร้างบัญชีของคุณ (อีเมล + รหัสผ่าน) และบัญชีสำหรับเครื่องหน้าลาน เช่น `sakha1@ชื่อปั๊ม.com` (ไม่ต้องเป็นอีเมลจริง)
 4. เมนู **Authentication → Sign In / Providers → Email**: ปิด **Allow new users to sign up** เพื่อไม่ให้คนนอกสมัครเองได้
-5. **SQL Editor**: เปิด `supabase/bootstrap.sql` แก้ `owner@example.com` เป็นอีเมลของคุณ แล้วกด **Run**
+5. **SQL Editor**: เปิด `bootstrap.sql` แก้ `owner@example.com` เป็นอีเมลของคุณ แล้วกด **Run**
 6. เมนู **Project Settings → API**: คัดลอก **Project URL** และ **anon public key** ไปใส่ใน `config.js`
    - anon key เป็นคีย์สาธารณะ อยู่ในหน้าเว็บได้ เพราะทุกอย่างถูกล็อกด้วยสิทธิ์ในฐานข้อมูล
    - **ห้ามใช้ service_role key** และห้ามส่ง key นี้ให้ใคร

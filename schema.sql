@@ -176,7 +176,8 @@ begin
   select * into pr from profiles where user_id = auth.uid();
   if pr.user_id is null or pr.branch_id is null then raise exception 'NO_PROFILE'; end if;
   select * into st from settings where id = 1;
-  select * into m from members where id = p_member;
+  -- ລັອກແຖວສະມາຊິກ ກັນການບັນທຶກພ້ອມກັນເກີນເພດານຕໍ່ວັນ (ຄືກັບ redeem_reward)
+  select * into m from members where id = p_member for update;
   if m.id is null then raise exception 'NO_MEMBER'; end if;
   if p_liters is null or p_liters <= 0 or p_liters > 2000 then raise exception 'BAD_LITERS'; end if;
   if exists (select 1 from profiles where norm_phone(phone) = m.phone and coalesce(phone,'') <> '') then
